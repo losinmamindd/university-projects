@@ -98,7 +98,7 @@ Wi-Fi açık olmalı ama bir ağa **bağlı olmamalı**; araç bağlıyken ölç
 ## Yöntem notları
 
 - **Gün etkisi:** Her erişim noktası ve gün için ayrı sabit (`A(AP, gün)`). Isı haritasında her nokta en son gününün değerini kullanır; yalnızca eski günde ölçülen noktalar, ortak noktalardan hesaplanan günlük farkla düzeltilir.
-- **Sansürleme:** Algılanamayan AP'ler "RSSI < −92 dBm" bilgisi olarak modele girer. Sınırın −90 / −95 dBm alınması sonuçları büyük ölçüde değiştirmez (raporda Tablo 4.2).
+- **Sansürleme:** Algılanamayan AP'ler "RSSI < ≈ −92 dBm" bilgisi olarak modele girer. Algılama keskin bir eşik olmadığından bu sınır bir yaklaşımdır: −90…−99 dBm aralığında mutlak değerler değişir (n 2.5–3.3), bantlar arası normal duvar farkı ise korunur (raporda Tablo 4.2).
 - **Kolonlar:** Betonarme katmanındaki ≤1.2 m kare elemanlar kolon olarak ayrılır. Kolonların sayıma katılması modeli anlamlı biçimde iyileştirir (χ² = 10.4 ve 20.8); kolon ve perde kayıpları ise istatistiksel olarak ayırt edilemez (p = 0.37 ve 0.23).
 - **Sınırlılıklar:** Perde beton kaybı, perde arkasındaki bağlantıların çoğu algılanamadığı için zayıf belirlenmiştir. Sansür sınırı (≈ −92 dBm) bir yaklaşımdır; −90…−99 dBm aralığında n 2.5–3.3 arasında değişir, bantlar arası duvar farkı ise korunur (1.3 dB, eşleştirilmiş bootstrap %95 GA 0.8–2.0). Uzamsal ortalama yapılmamıştır. AP ile cihaz arasındaki düşey fark 2 m varsayılmıştır.
 
