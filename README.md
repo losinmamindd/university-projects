@@ -20,7 +20,7 @@ My graduation design project (BM328 Design Project II). A mobile web app that us
 | Machine Learning | BM421 | [`2026-fall/machine-learning`](2026-fall/machine-learning) |
 | Embedded Systems | BM415 | [`2026-fall/embedded-systems`](2026-fall/embedded-systems) |
 | Game Programming | BM410 | [`2026-fall/game-programming`](2026-fall/game-programming) |
-| Wireless Network Technologies | BM408 | [`2026-fall/wireless-networks`](2026-fall/wireless-networks) |
+| Wireless Network Technologies | BM408 | [`2026-fall/wireless-networks`](2026-fall/wireless-networks) · term project: [Wi-Fi wall attenuation & path loss](2026-fall/wireless-networks/project/) |
 
 Each course has a term project; these folders are updated throughout the semester.
 

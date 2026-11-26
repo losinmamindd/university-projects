@@ -8,13 +8,19 @@ Topics include wireless communication standards, Wi-Fi, mobile networks and wire
 
 | Folder | Contents |
 |---|---|
-| `project/` | Term project source code |
+| [`project/`](project/) | Term project: measuring wall-type dependent Wi-Fi attenuation and path loss modelling (2.4 / 5 GHz): code, cleaned data, report and slides |
 | `assignments/` | Weekly assignments and lab work |
 | `notes/` | Course notes and summaries |
 
+## Term Project
+
+**İç Mekanda Duvar Türüne Bağlı Wi-Fi Sinyal Zayıflamasının Ölçülmesi ve Path Loss Modellemesi (2.4 / 5 GHz)**
+
+3168 RSSI readings at 99 points in a real building with 8 enterprise access points, a custom map-based site survey tool (Python, Windows Native Wi-Fi API) and a censored multi-wall path loss model. Path loss exponent 2.70 / 2.62; partition wall loss 2.3 / 3.6 dB (2.4 / 5 GHz). Details: [`project/README.md`](project/README.md).
+
 ## Status
 
-🚧 In progress — updated throughout the semester.
+Term project submitted (Nov 2026); presentation in December.
 
 ## Author
 

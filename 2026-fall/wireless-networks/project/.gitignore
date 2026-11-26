@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+sonuclar/
+data/*_isi_*.png
+data/*_isi_katman.png
+data/*_birlesme_oncesi.csv
+.DS_Store
+Thumbs.db

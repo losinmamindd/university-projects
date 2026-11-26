@@ -1,0 +1,27 @@
+BM408 Kablosuz Ağ Teknolojileri - Dönem Ödevi Soruları
+Konu: İç Mekanda Duvar Türüne Bağlı Wi-Fi Sinyal Zayıflamasının Ölçülmesi ve Path Loss Modellemesi (2.4 / 5 GHz)
+Hazırlayan: Zehra MENEKŞE
+
+Soru 1) Log-distance yol kaybı modelinde PL(d) = PL(d0) + 10·n·log10(d/d0) ifadesinde, görüş hattı olmayan (NLOS) bina içi ortamlar için yol kaybı üssü n'nin tipik değer aralığı aşağıdakilerden hangisidir?
+A) 1.0 - 1.5
+B) 1.6 - 1.8
+C) 2.0
+D) 4 - 6
+E) 8 - 10
+Cevap: D
+
+Soru 2) Aynı duvar için 2.4 GHz ve 5 GHz Wi-Fi sinyallerinin zayıflaması karşılaştırıldığında aşağıdakilerden hangisi doğrudur?
+A) Duvar zayıflaması frekanstan bağımsızdır.
+B) 2.4 GHz sinyali duvarda her zaman daha fazla zayıflar.
+C) Frekans arttıkça malzeme kaybı arttığından 5 GHz sinyali genellikle daha fazla zayıflar.
+D) 5 GHz sinyali duvarlardan kayıpsız geçer.
+E) İki bant arasındaki fark yalnızca alıcının anten kazancından kaynaklanır.
+Cevap: C
+
+Soru 3) Kurumsal bir Wi-Fi ağında erişim noktaları kanal ve iletim güçlerini merkezi denetleyici tarafından otomatik olarak değiştirmektedir (RRM). Farklı günlerde alınan RSSI ölçümleriyle duvar kaybı modellenirken aşağıdaki yaklaşımlardan hangisi en uygundur?
+A) Farklı günlerin mutlak RSSI değerlerini doğrudan aynı modelde birleştirmek
+B) Modelde her erişim noktası ve her ölçüm günü için ayrı bir sabit terim kullanmak
+C) Yalnızca en güçlü sinyalin ölçüldüğü noktaları kullanmak
+D) Her gün için tek bir ortak sabit kullanıp erişim noktalarını birbirinden ayırmamak
+E) Algılanamayan erişim noktalarını veriden çıkarıp yalnızca algılananlarla model kurmak
+Cevap: B
