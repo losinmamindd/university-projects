@@ -3,7 +3,7 @@
 **Ölçüm aracı, açık veri seti ve sansürlü çok duvarlı yol kaybı modeli**
 
 BM408 Kablosuz Ağ Teknolojileri dönem ödevi · Bilecik Şeyh Edebali Üniversitesi, Bilgisayar Mühendisliği
-Zehra MENEKŞE · Danışman: Dr. Öğr. Üyesi Vedat MARTTİN · Saha desteği: BŞEÜ Bilgi İşlem Daire Başkanlığı, Öğr. Gör. Murat ÖZALP
+losinmamindd · Danışman: Dr. Öğr. Üyesi Vedat MARTTİN · Saha desteği: BŞEÜ Bilgi İşlem Daire Başkanlığı, Öğr. Gör. Murat ÖZALP
 
 ![Isı haritası](docs/sekiller/isi_haritasi_ornek.png)
 

@@ -18,4 +18,4 @@ Topics include supervised and unsupervised learning, model training and evaluati
 
 ## Author
 
-**Zehra Menekşe** — Computer Engineering student, Bilecik Şeyh Edebali University
+**losinmamindd** — Computer Engineering student, Bilecik Şeyh Edebali University

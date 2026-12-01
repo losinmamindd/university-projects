@@ -1,4 +1,4 @@
-# University Projects — Zehra Menekşe
+# University Projects — losinmamindd
 
 Projects and coursework from my **Computer Engineering** degree at **Bilecik Şeyh Edebali University** (expected graduation: 2027).
 
@@ -34,4 +34,3 @@ Python · YOLOv8 / Computer Vision · Flask · HTML / CSS / JavaScript · SQL ·
 
 ## 📫 Contact
 
-[LinkedIn](https://www.linkedin.com/in/zehra-menek%C5%9Fe-b19621220/)

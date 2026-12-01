@@ -24,4 +24,4 @@ Term project submitted (Nov 2026); presentation in December.
 
 ## Author
 
-**Zehra Menekşe** — Computer Engineering student, Bilecik Şeyh Edebali University
+**losinmamindd** — Computer Engineering student, Bilecik Şeyh Edebali University

@@ -31,4 +31,4 @@ An embedded system that continuously measures indoor air quality, displays the c
 
 ## Author
 
-**Zehra Menekşe** — Computer Engineering student, Bilecik Şeyh Edebali University
+**losinmamindd** — Computer Engineering student, Bilecik Şeyh Edebali University

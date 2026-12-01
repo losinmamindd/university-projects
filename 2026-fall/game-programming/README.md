@@ -18,4 +18,4 @@ Topics include game loops, graphics, physics and interactive game development.
 
 ## Author
 
-**Zehra Menekşe** — Computer Engineering student, Bilecik Şeyh Edebali University
+**losinmamindd** — Computer Engineering student, Bilecik Şeyh Edebali University
