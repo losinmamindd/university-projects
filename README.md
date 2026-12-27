@@ -18,7 +18,7 @@ My graduation design project (BM328 Design Project II). A mobile web app that us
 | Course | Code | Folder |
 |---|---|---|
 | Machine Learning | BM421 | [`2026-fall/machine-learning`](2026-fall/machine-learning) |
-| Embedded Systems | BM415 | [`2026-fall/embedded-systems`](2026-fall/embedded-systems) |
+| Embedded Systems | BM415 | [`2026-fall/embedded-systems`](2026-fall/embedded-systems) · term project: [STM32F4 obstacle-avoiding robot](2026-fall/embedded-systems/project/) |
 | Game Programming | BM410 | [`2026-fall/game-programming`](2026-fall/game-programming) |
 | Wireless Network Technologies | BM408 | [`2026-fall/wireless-networks`](2026-fall/wireless-networks) · term project: [Wi-Fi wall attenuation & path loss](2026-fall/wireless-networks/project/) |
 
