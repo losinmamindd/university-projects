@@ -1,40 +1,40 @@
-# Mikro–Makro Beden Diliyle Şüpheli Hareket Tespiti
+# Suspicious Behaviour Detection from Micro & Macro Body Language
 
-BM421 Makine Öğrenmesi dönem projesi — **Zehra MENEKŞE** (Bilecik Şeyh Edebali Üniversitesi, Bilgisayar Mühendisliği). Mağaza güvenlik kameralarından alınan kısa video kliplerinden, yalnızca iskelet noktalarından çıkarılan **yorumlanabilir beden dili öznitelikleriyle** hırsızlık şüphesi taşıyan hareketleri tespit eder (ikili sınıflandırma: normal / şüpheli).
+BM421 Machine Learning term project — **Zehra Menekşe** (Computer Engineering). Detects potential shoplifting behaviour from short store-camera clips using **only interpretable body-language features** extracted from skeleton key points (binary classification: normal / suspicious). No face or raw image is used.
 
-## Özet
-- **Veri:** MNNIT Shoplifting veri seti — 182 klip (90 normal, 92 şüpheli), ortalama ~11 sn (Mendeley Data, CC BY 4.0).
-- **Öznitelikler:** Her klipten 31 öznitelik — 12 makro (tüm beden) + 19 mikro (el/bilek).
-- **Yöntem:** MediaPipe Pose + Hands ile iskelet çıkarma → normalizasyon → 31 öznitelik → klasik ML modelleri.
-- **Değerlendirme:** Gruplu 5-katlı çapraz doğrulama (kişi sızıntısını önlemek için).
+## Overview
+- **Data:** MNNIT Shoplifting dataset — 182 clips (90 normal, 92 suspicious), ~11 s average (Mendeley Data, CC BY 4.0).
+- **Features:** 31 per clip — 12 macro (whole body) + 19 micro (hand/wrist).
+- **Method:** MediaPipe Pose + Hands skeleton extraction → normalisation → 31 features → classic ML models.
+- **Evaluation:** Grouped 5-fold cross-validation (to prevent person leakage).
 
-## Sonuçlar
-| Model | F1 | Dengeli Doğruluk | ROC-AUC |
-|-------|----|------------------|---------|
-| **SVM (RBF)** | **0,772** | 0,763 | 0,851 |
-| Rastgele Orman | 0,771 | 0,758 | 0,856 |
-| Gradyan Artırma | 0,761 | 0,758 | 0,823 |
+## Results
+| Model | F1 | Balanced Accuracy | ROC-AUC |
+|-------|----|-------------------|---------|
+| **SVM (RBF)** | **0.772** | 0.763 | 0.851 |
+| Random Forest | 0.771 | 0.758 | 0.856 |
+| Gradient Boosting | 0.761 | 0.758 | 0.823 |
 
-- En iyi: **SVM (RBF)**, F1 = 0,772. SVM ile RF arasında anlamlı fark yok (McNemar p = 1,00).
-- **Ablasyon:** mikro öznitelikler (F1 = 0,749) makrodan (0,696) daha ayırt edici.
-- **Erken tahmin:** klibin yarısı görüldüğünde F1 = 0,671.
+- Best model: **SVM (RBF)**, F1 = 0.772. No significant difference vs. Random Forest (McNemar p = 1.00).
+- **Ablation:** micro features (F1 = 0.749) are more discriminative than macro (0.696).
+- **Early prediction:** F1 = 0.671 when only half the clip is seen.
 
-## Klasör yapısı
+## Repository structure
 ```
-kod/supheli/      Python paketi (iskelet çıkarma, öznitelik, değerlendirme)
-kod/tests/        Otomatik testler
-notebooks/        Tam deney notebook'u
-veri/             Öznitelik tabloları (CSV)
-sonuclar/         Sonuç tabloları, grafikler, eğitilmiş model, çalıştırılmış notebook
-rapor/            Proje raporu (PDF)
-sunum/            Sunum
+kod/supheli/      Python package (skeleton extraction, features, evaluation)
+kod/tests/        Automated tests
+notebooks/        Full-experiment notebook
+veri/             Feature tables (CSV)
+sonuclar/         Result tables, figures, trained model, executed notebook
+rapor/            Project report (PDF)
+sunum/            Presentation
 ```
 
-## Çalıştırma
+## Running
 ```bash
 pip install -r kod/requirements.txt
 ```
-`notebooks/04_tam_deney.ipynb` içindeki `VERI = 'hazir_mnnit'` ayarıyla tüm deney çalışır.
+Run the full experiment via `notebooks/04_tam_deney.ipynb` with `VERI = 'hazir_mnnit'`.
 
-## Lisans / Veri
-Veri seti MNNIT Shoplifting (CC BY 4.0). Çalışma yalnızca iskelet noktalarını kullanır; yüz/görüntü yeniden yayımlanmaz.
+## Data / License
+Dataset: MNNIT Shoplifting (CC BY 4.0). This project uses only skeleton key points; no face/imagery is re-published.

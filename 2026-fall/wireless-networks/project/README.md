@@ -1,126 +1,115 @@
-# İç Mekanda Duvar Türüne Bağlı Wi-Fi Sinyal Zayıflaması (2.4 / 5 GHz)
+# Indoor Wi-Fi Signal Attenuation by Wall Type (2.4 / 5 GHz)
 
-**Ölçüm aracı, açık veri seti ve sansürlü çok duvarlı yol kaybı modeli**
+**Measurement tool, open data set, and a censored multi-wall path-loss model**
 
-BM408 Kablosuz Ağ Teknolojileri dönem ödevi · Bilecik Şeyh Edebali Üniversitesi, Bilgisayar Mühendisliği
-losinmamindd · Danışman: Dr. Öğr. Üyesi Vedat MARTTİN · Saha desteği: BŞEÜ Bilgi İşlem Daire Başkanlığı, Öğr. Gör. Murat ÖZALP
+BM408 Wireless Network Technologies term project · Computer Engineering
+Zehra Menekşe · Advisor: Dr. Vedat Marttin · Field support: BŞEÜ IT Department, Lect. Murat Özalp
 
-![Isı haritası](docs/sekiller/isi_haritasi_ornek.png)
+![Heatmap](docs/sekiller/isi_haritasi_ornek.png)
 
-## Özet
+## Summary
 
-Bilgi İşlem Daire Başkanlığı binasında, kurumun çalışan 8 çift bantlı erişim noktasıyla 2.4 ve 5 GHz'te **99 noktada 3168 RSSI ölçümü** alındı. Ölçümler için kat planı üzerinde tıklayarak ölçüm yapan bir Windows aracı geliştirildi. Her nokta ile her erişim noktası arasındaki **perde beton, kolon ve normal duvar** sayıları mimari çizimin katmanlarından hesaplandı. Bütün veriye, algılanamayan sinyalleri de hesaba katan **sansürlü (Tobit) çok duvarlı bir model** uyduruldu.
+In the IT Department building, **3168 RSSI measurements at 99 points** were collected at 2.4 and 5 GHz from the organisation's 8 dual-band access points. A Windows tool was built to take measurements by clicking on the floor plan. The number of **shear-concrete walls, columns, and ordinary walls** between each point and each access point was computed from the layers of the architectural drawing. A **censored (Tobit) multi-wall model** — which also accounts for undetectable signals — was fitted to all the data.
 
-| Parametre | 2.4 GHz | 5 GHz |
+| Parameter | 2.4 GHz | 5 GHz |
 |---|---|---|
-| Yol kaybı üssü *n* | 2.70 [2.25, 3.20] | 2.62 [2.13, 3.22] |
-| Normal duvar (dB) | 2.3 [1.5, 2.9] | 3.6 [2.9, 4.3] |
-| Perde beton (dB) | 3.7 [2.5, 5.3] | 3.1 [1.1, 5.5] |
-| Kolon (dB) | 2.7 [1.0, 4.8] | 4.7 [2.7, 8.3] |
-| Gölgeleme σ (dB) | 7.8 | 8.9 |
+| Path-loss exponent *n* | 2.70 [2.25, 3.20] | 2.62 [2.13, 3.22] |
+| Ordinary wall (dB) | 2.3 [1.5, 2.9] | 3.6 [2.9, 4.3] |
+| Shear concrete (dB) | 3.7 [2.5, 5.3] | 3.1 [1.1, 5.5] |
+| Column (dB) | 2.7 [1.0, 4.8] | 4.7 [2.7, 8.3] |
+| Shadowing σ (dB) | 7.8 | 8.9 |
 
-Köşeli parantezler %95 bootstrap güven aralığıdır.
+Brackets are 95% bootstrap confidence intervals.
 
-**Ek bulgu:** İki ölçüm günü arasında kurumsal ağın ayarları değişti. AP2'nin 5 GHz kanalı 40'tan 44'e geçti ve aynı noktada sinyal **+14 dB** değişti. Bu nedenle model her erişim noktası ve gün için ayrı bir sabit kullanır.
+**Extra finding:** between the two measurement days, the enterprise controller changed the network settings. AP2's 5 GHz channel moved from 40 to 44 and the signal changed by **+14 dB** at the same spot. The model therefore uses a separate intercept per access point and per day.
 
-Ayrıntılar: [rapor](docs/rapor.pdf) · [sunum](docs/sunum.pdf)
+Details: [report](docs/rapor.pdf) · [presentation](docs/sunum.pdf)
 
-## Depo yapısı
+## Repository structure
 
 ```
 src/
-  wifi_survey.py     Windows Native Wi-Fi API (wlanapi.dll) tarama çekirdeği, ctypes, harici kütüphane yok
-  harita_olcum.py    Kat planı üzerinde tıkla-ölç arayüzü (Tkinter)
-  isi_haritasi.py    Gün düzeltmeli, düzgünleştirilmiş ısı haritası
+  wifi_survey.py     Windows Native Wi-Fi API (wlanapi.dll) scan core, ctypes, no external libs
+  harita_olcum.py    Click-to-measure interface on the floor plan (Tkinter)
+  isi_haritasi.py    Day-corrected, smoothed heatmap
 analiz/
-  multiwall_model.py Sansürlü çok duvarlı model, olabilirlik oranı testi, bootstrap
+  multiwall_model.py Censored multi-wall model, likelihood-ratio test, bootstrap
 data/
-  kat_plani.png                Duvar katmanlarından üretilmiş sade kat planı (oda adları yok)
-  kat_plani_duvar_turleri.png  Kırmızı: betonarme (perde + kolon), mavi: normal duvar
-  kat_plani_olcum.csv          Ölçümler (yalnızca eduroam, BSSID'ler anonim)
-  kat_plani_aplar.csv          Erişim noktası konumları (piksel) ve anonim BSSID kökleri
-  kat_plani_olcek.json         Ölçek (29.9 piksel = 1 m)
+  kat_plani.png                Plain floor plan from wall layers (no room names)
+  kat_plani_duvar_turleri.png  Red: reinforced concrete (shear + columns), blue: ordinary wall
+  kat_plani_olcum.csv          Measurements (eduroam only, anonymised BSSIDs)
+  kat_plani_aplar.csv          Access-point positions (pixels) and anonymised BSSID roots
+  kat_plani_olcek.json         Scale (29.9 px = 1 m)
 docs/
   rapor.pdf · sunum.pdf · sorular.txt · sekiller/
 ```
 
-## Kurulum
+## Installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Ölçüm aracı (`harita_olcum.py`) yalnızca **Windows 10/11**'de çalışır; analiz ve ısı haritası her işletim sisteminde çalışır.
+The measurement tool (`harita_olcum.py`) runs only on **Windows 10/11**; the analysis and heatmap run on any OS.
 
-## Kullanım
+## Usage
 
-**Modeli yeniden üretmek:**
-
+**Reproduce the model:**
 ```bash
 python analiz/multiwall_model.py --bootstrap 150
-# farklı algılama sınırıyla duyarlılık:
-python analiz/multiwall_model.py --sinir -95
+python analiz/multiwall_model.py --sinir -95   # sensitivity with a different detection floor
 ```
 
-**Isı haritası:**
-
+**Heatmap:**
 ```bash
 cd data
 python ../src/isi_haritasi.py kat_plani.png --bant 5
 python ../src/isi_haritasi.py kat_plani.png --ap AP3
 ```
 
-**Kendi binanızda ölçüm (Windows):**
-
+**Measure in your own building (Windows):**
 ```bash
-python src/harita_olcum.py kendi_planiniz.png
+python src/harita_olcum.py your_plan.png
 ```
+1. In **Scale** mode, click two points of a known real distance.
+2. In **Mark AP** mode, mark the access points.
+3. In **Measure** mode, click where you are standing.
 
-1. **Ölçek** modunda gerçek uzunluğu bilinen iki noktaya tıklayın.
-2. **AP işaretle** modunda erişim noktalarını işaretleyin.
-3. **Ölçüm** modunda durduğunuz yere tıklayın.
+Wi-Fi must be on but **not connected** to any network; the tool skips measurement while connected, because RSSI reads incorrectly in the connected state.
 
-Wi-Fi açık olmalı ama bir ağa **bağlı olmamalı**; araç bağlıyken ölçüm yapmaz, çünkü bağlı durumda RSSI değerleri hatalı okunuyor.
+## Data dictionary (`kat_plani_olcum.csv`)
 
-## Veri sözlüğü (`kat_plani_olcum.csv`)
-
-| Sütun | Açıklama |
+| Column | Description |
 |---|---|
-| `zaman` | Taramanın zaman damgası |
-| `tur` | Oturum etiketi (`cerceve`, `tur1`, `tekrar`…) |
-| `nokta_no`, `etiket` | Nokta numarası ve isteğe bağlı etiket |
-| `x_px`, `y_px` | Plan üzerindeki konum (piksel; 29.9 px = 1 m) |
-| `tarama` | Noktadaki tarama sırası (1–3) |
-| `bssid` | Anonimleştirilmiş BSSID; aynı fiziksel AP'nin BSSID'leri `[3:-1]` kısmında ortaktır |
-| `channel`, `band`, `rssi_dbm` | Kanal, bant (2.4 / 5) ve alınan sinyal gücü |
-| `taze` | Taramanın işletim sistemi önbelleğinden değil, yeni gelip gelmediği |
+| `zaman` | Scan timestamp |
+| `tur` | Session label (`cerceve`, `tur1`, `tekrar`…) |
+| `nokta_no`, `etiket` | Point number and optional label |
+| `x_px`, `y_px` | Position on the plan (pixels; 29.9 px = 1 m) |
+| `tarama` | Scan order at the point (1–3) |
+| `bssid` | Anonymised BSSID; BSSIDs of the same physical AP share the `[3:-1]` part |
+| `channel`, `band`, `rssi_dbm` | Channel, band (2.4 / 5) and received signal strength |
+| `taze` | Whether the scan is fresh, not from the OS cache |
 
-## Yöntem notları
+## Method notes
 
-- **Gün etkisi:** Her erişim noktası ve gün için ayrı sabit (`A(AP, gün)`). Isı haritasında her nokta en son gününün değerini kullanır; yalnızca eski günde ölçülen noktalar, ortak noktalardan hesaplanan günlük farkla düzeltilir.
-- **Sansürleme:** Algılanamayan AP'ler "RSSI < ≈ −92 dBm" bilgisi olarak modele girer. Algılama keskin bir eşik olmadığından bu sınır bir yaklaşımdır: −90…−99 dBm aralığında mutlak değerler değişir (n 2.5–3.3), bantlar arası normal duvar farkı ise korunur (raporda Tablo 4.2).
-- **Kolonlar:** Betonarme katmanındaki ≤1.2 m kare elemanlar kolon olarak ayrılır. Kolonların sayıma katılması modeli anlamlı biçimde iyileştirir (χ² = 10.4 ve 20.8); kolon ve perde kayıpları ise istatistiksel olarak ayırt edilemez (p = 0.37 ve 0.23).
-- **Sınırlılıklar:** Perde beton kaybı, perde arkasındaki bağlantıların çoğu algılanamadığı için zayıf belirlenmiştir. Sansür sınırı (≈ −92 dBm) bir yaklaşımdır; −90…−99 dBm aralığında n 2.5–3.3 arasında değişir, bantlar arası duvar farkı ise korunur (1.3 dB, eşleştirilmiş bootstrap %95 GA 0.8–2.0). Uzamsal ortalama yapılmamıştır. AP ile cihaz arasındaki düşey fark 2 m varsayılmıştır.
+- **Day effect:** a separate intercept per access point and day (`A(AP, day)`). In the heatmap each point uses its most recent day; points measured only on the old day are corrected by the daily offset computed from shared points.
+- **Censoring:** undetectable APs enter the model as "RSSI < ≈ −92 dBm". Since detection is not a sharp threshold, this floor is an approximation: absolute values shift over −90…−99 dBm (n 2.5–3.3), while the inter-band ordinary-wall difference is preserved (Table 4.2 in the report).
+- **Columns:** ≤1.2 m square elements in the reinforced-concrete layer are separated as columns. Including columns significantly improves the model (χ² = 10.4 and 20.8); column and shear losses are statistically indistinguishable (p = 0.37 and 0.23).
+- **Limitations:** shear-concrete loss is weakly identified because most links behind shear walls are undetectable. The censoring floor (≈ −92 dBm) is approximate. No spatial averaging was applied. A 2 m vertical offset between AP and device is assumed.
 
-## Gizlilik ve izin
+## Privacy and permission
 
-- Ölçümler ve kat planının paylaşımı **BŞEÜ Bilgi İşlem Daire Başkanlığı'nın izniyle** yapılmıştır. Planda oda adları ve kullanım bilgileri yoktur.
-- Yalnızca kurumun eduroam yayını kaydedilmiştir. Kişisel ağlar veriye hiç girmez.
-- Erişim noktalarının gerçek MAC adresleri yayımlanmamış, anonim adreslerle değiştirilmiştir.
+- Measurements and the floor plan are shared **with the permission of the BŞEÜ IT Department**. The plan contains no room names or usage information.
+- Only the organisation's eduroam broadcast was recorded. Personal networks never enter the data.
+- Real MAC addresses of the access points are not published; they are replaced with anonymised addresses.
 
-## Kaynaklar
+## References
 
 - T. S. Rappaport, *Wireless Communications: Principles and Practice*, 2nd ed., 2002.
 - COST Action 231, *Digital Mobile Radio Towards Future Generation Systems*, Final Report, 1999.
 - W. C. Y. Lee, "Estimate of Local Average Power of a Mobile Radio Signal," *IEEE Trans. Veh. Technol.*, 1985.
 - J. Tobin, "Estimation of Relationships for Limited Dependent Variables," *Econometrica*, 1958.
 
-## Lisans
+## License
 
-Kod: [MIT](LICENSE). Veri ve belgeler, kaynak gösterilerek kullanılabilir.
-
-## English summary
-
-Indoor Wi-Fi measurement campaign (99 points, 3168 RSSI readings, 8 enterprise APs, 2.4/5 GHz) with a click-on-floor-plan survey tool for Windows, an anonymised open data set, and a censored (Tobit) multi-wall path loss model.
-
-Results: path loss exponent 2.70 / 2.62, partition wall 2.3 / 3.6 dB, reinforced concrete 3.7 / 3.1 dB, column 2.7 / 4.7 dB (2.4 / 5 GHz). The enterprise controller changed AP settings between the two measurement days (up to +14 dB at the same spot), which is handled with per-AP, per-day intercepts.
+Code: [MIT](LICENSE). Data and documents may be used with attribution.
