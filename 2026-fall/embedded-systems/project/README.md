@@ -88,4 +88,4 @@ drives, detects obstacles, scans and turns.
 
 ## Author
 
-losinmamindd — Computer Engineering, Bilecik Şeyh Edebali University
+Zehra MENEKŞE — Computer Engineering, Bilecik Şeyh Edebali University

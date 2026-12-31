@@ -3,7 +3,7 @@
  *  ENGELDEN KACAN OTONOM ROBOT  -  BM415 Gomulu Sistemler Donem Projesi
  *  Kart     : STM32F4 Discovery (STM32F407VG)
  *  Derleyici: mikroC PRO for ARM
- *  Yazar    : losinmamindd
+ *  Yazar    : Zehra MENEKSE
  *  Durum    : Surum 1.2 - mikroC PRO for ARM'de derlendi, STM32F4 kartinda denendi ve calisti
  * ==========================================================================
  *
