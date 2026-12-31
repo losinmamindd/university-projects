@@ -1,0 +1,3 @@
+A,B,A_dogru_B_yanlis,A_yanlis_B_dogru,p_degeri
+SVM (RBF),Rastgele Orman,17,16,1.0
+SVM (RBF),Kural tabanlı (ML değil),38,16,0.003838265880326096

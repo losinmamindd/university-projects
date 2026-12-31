@@ -1,0 +1,14 @@
+{
+ "veri": "hazir_mnnit",
+ "durum": "hazır set (MNNIT), final veri (12 Ara kararı)",
+ "kaynak": "MNNIT Shoplifting 2022, Mendeley DOI 10.17632/r3yjf35hzr.1, CC BY 4.0",
+ "klip": 182,
+ "normal": 90,
+ "hirsizlik": 92,
+ "n_grup": 5,
+ "fps": 15,
+ "python": "3.13.18",
+ "mediapipe": "1.4.0",
+ "supheli": "0.2.0",
+ "tarih": "2026-12-12 11:13"
+}

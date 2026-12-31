@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Yöntemlerin karşılaştırması (gruplu k-kat)}
+\label{tab:modeller}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\hline
+\textbf{Yöntem} & \textbf{Doğruluk} & \textbf{Dengeli D.} & \textbf{F1} & \textbf{Duyarlılık} & \textbf{ROC-AUC} & \textbf{Y.alarm (N)} \\
+\hline
+SVM (RBF) & 0,764 & 0,763 & 0,772 & 0,793 & 0,851 & 0,267 \\
+Rastgele Orman & 0,758 & 0,758 & 0,771 & 0,804 & 0,856 & 0,289 \\
+Gradyan Artırma & 0,758 & 0,758 & 0,761 & 0,761 & 0,823 & 0,244 \\
+Topluluk (oylama) & 0,747 & 0,747 & 0,758 & 0,783 & 0,841 & 0,289 \\
+KNN (k=5) & 0,698 & 0,697 & 0,718 & 0,761 & 0,780 & 0,367 \\
+Lojistik Regresyon & 0,703 & 0,703 & 0,713 & 0,728 & 0,755 & 0,322 \\
+Kural tabanlı (ML değil) & 0,643 & 0,641 & 0,698 & 0,815 & 0,688 & 0,533 \\
+Karar Ağacı & 0,670 & 0,671 & 0,663 & 0,641 & 0,661 & 0,300 \\
+\hline
+\end{tabular}
+\end{table}

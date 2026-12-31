@@ -1,0 +1,11 @@
+# Kütüphanede (internet varken) KENDİ bilgisayarına kur:  pip install -r kod/requirements_cikarim.txt
+# Python 3.9+ (12 Ara 2026: MediaPipe 1.4.0 tüm Python 3 sürümleri için Windows paketi veriyor; laptoptaki 3.14 ile denenecek)
+mediapipe>=0.10.14
+opencv-python
+numpy
+pandas
+scipy
+scikit-learn>=1.3
+matplotlib
+joblib
+# Notebook'u kendi bilgisayarında açmak istersen ayrıca: pip install jupyter (yer kaplar, şart değil)
